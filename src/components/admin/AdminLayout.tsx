@@ -175,6 +175,11 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
           </button>
 
           <div className="flex items-center gap-3">
+            <img
+              src="/logo.jpg"
+              alt="Fitnetheist Logo"
+              className="w-8 h-8 rounded-full object-cover border border-[#FFC515]/60"
+            />
             <span className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white flex items-center gap-1.5">
               FITNETHEIST <span className="text-[#FFC515] text-xs font-mono-num font-bold px-1.5 py-0.5 border border-[#FFC515]/40 bg-[#FFC515]/10 uppercase">ADMIN OS</span>
             </span>

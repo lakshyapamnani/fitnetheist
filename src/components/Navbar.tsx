@@ -62,8 +62,13 @@ export const Navbar: React.FC = () => {
         <button 
           id="nav-brand-logo"
           onClick={() => { setActiveTab('home'); setIsMobileMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-          className="group flex items-center gap-2 text-left text-white focus:outline-none"
+          className="group flex items-center gap-2.5 text-left text-white focus:outline-none"
         >
+          <img
+            src="/logo.jpg"
+            alt="Fitnetheist Logo"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border border-[#FFC515]/60 shadow-sm group-hover:scale-105 transition-transform"
+          />
           <span className="font-display font-extrabold text-xl sm:text-2xl tracking-tighter text-white group-hover:text-[#FFC515] transition-colors">
             FITNETHEIST
           </span>

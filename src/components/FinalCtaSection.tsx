@@ -66,8 +66,13 @@ export const FinalCtaSection: React.FC = () => {
           </button>
         </div>
 
-        <div className="pt-8 text-xs font-mono-num text-white/40">
-          FITNETHEIST – BE THE ONE By Coach Neetu
+        <div className="pt-8 flex flex-col items-center gap-3 text-xs font-mono-num text-white/40">
+          <img
+            src="/logo.jpg"
+            alt="Fitnetheist Logo"
+            className="w-12 h-12 rounded-full object-cover border border-[#FFC515]/50 shadow-md"
+          />
+          <span>FITNETHEIST – BE THE ONE By Coach Neetu</span>
         </div>
 
       </div>

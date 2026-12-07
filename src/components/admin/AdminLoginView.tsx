@@ -42,6 +42,11 @@ export const AdminLoginView: React.FC = () => {
       {/* Top Header */}
       <header className="h-16 border-b border-zinc-800/80 px-6 sm:px-10 flex items-center justify-between bg-[#0c0c0e]">
         <div className="flex items-center gap-3">
+          <img
+            src="/logo.jpg"
+            alt="Fitnetheist Logo"
+            className="w-8 h-8 rounded-full object-cover border border-[#FFC515]/60"
+          />
           <span className="font-display font-bold text-lg tracking-tight text-white flex items-center gap-2">
             FITNETHEIST <span className="text-zinc-400 text-xs font-mono font-medium px-2 py-0.5 border border-zinc-700 bg-zinc-850 rounded-xs uppercase">ADMIN PORTAL</span>
           </span>
