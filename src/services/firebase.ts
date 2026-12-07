@@ -1364,3 +1364,76 @@ export const deleteConsentFormFromRealtimeDb = async (consentId: string) => {
   }
 };
 
+/**
+ * ========================================================
+ * REALTIME DATABASE: TESTIMONIALS & REVIEWS
+ * ========================================================
+ */
+export const saveTestimonialToRealtimeDb = async (testimonial: Record<string, any>) => {
+  if (!testimonial || !testimonial.id) return;
+  if (db) {
+    try {
+      const tRef = ref(db, `testimonials/${testimonial.id}`);
+      await set(tRef, {
+        ...testimonial,
+        updatedAt: Date.now()
+      });
+    } catch (err) {
+      console.warn('Realtime Database testimonial save notice:', err);
+    }
+  }
+  if (typeof window !== 'undefined') {
+    try {
+      const existing = localStorage.getItem('fitnetheist_testimonials');
+      const list: any[] = existing ? JSON.parse(existing) : [];
+      const idx = list.findIndex(t => t.id === testimonial.id);
+      if (idx >= 0) list[idx] = testimonial;
+      else list.unshift(testimonial);
+      localStorage.setItem('fitnetheist_testimonials', JSON.stringify(list));
+    } catch {}
+  }
+};
+
+export const deleteTestimonialFromRealtimeDb = async (testimonialId: string) => {
+  if (!testimonialId) return;
+  if (db) {
+    try {
+      const tRef = ref(db, `testimonials/${testimonialId}`);
+      await remove(tRef);
+    } catch (err) {
+      console.warn('Realtime Database testimonial remove notice:', err);
+    }
+  }
+  if (typeof window !== 'undefined') {
+    try {
+      const existing = localStorage.getItem('fitnetheist_testimonials');
+      if (existing) {
+        const list: any[] = JSON.parse(existing);
+        const filtered = list.filter(t => t.id !== testimonialId);
+        localStorage.setItem('fitnetheist_testimonials', JSON.stringify(filtered));
+      }
+    } catch {}
+  }
+};
+
+export const listenToRealtimeTestimonials = (callback: (testimonials: any[]) => void) => {
+  if (!db) return () => {};
+  try {
+    const tRef = ref(db, 'testimonials');
+    const unsubscribe = onValue(tRef, (snapshot) => {
+      if (snapshot.exists()) {
+        const val = snapshot.val();
+        const list = Object.keys(val).map(key => ({ ...val[key], id: val[key].id || key }));
+        callback(list);
+      } else {
+        callback([]);
+      }
+    });
+    return () => {
+      if (typeof unsubscribe === 'function') unsubscribe();
+    };
+  } catch (e) {
+    return () => {};
+  }
+};
+

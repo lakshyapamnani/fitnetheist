@@ -67,7 +67,10 @@ import {
   deleteCustomDietPlanFromRealtimeDb,
   listenToRealtimeCustomDietPlans,
   saveDietPlanToRealtimeDb,
-  listenToDailyDietTracking
+  listenToDailyDietTracking,
+  saveTestimonialToRealtimeDb,
+  deleteTestimonialFromRealtimeDb,
+  listenToRealtimeTestimonials
 } from '../services/firebase';
 
 export type AdminSubtab = 
@@ -238,6 +241,25 @@ interface AdminContextType {
     submittedDate: string;
   }[];
   updateTestimonialStatus: (id: string, status: 'APPROVED' | 'REJECTED') => void;
+  updateTestimonial: (id: string, updates: Partial<{
+    name: string;
+    photo: string;
+    quote: string;
+    goal: string;
+    challengeName: string;
+    rating: number;
+    status: 'PENDING' | 'APPROVED' | 'REJECTED';
+  }>) => void;
+  addTestimonial: (testimonial: {
+    name: string;
+    photo: string;
+    quote: string;
+    goal: string;
+    challengeName: string;
+    rating: number;
+    status?: 'PENDING' | 'APPROVED' | 'REJECTED';
+  }) => void;
+  deleteTestimonial: (id: string) => void;
 
   // Consent Forms & Signed Agreements
   consentForms: CoachingConsentRecord[];
@@ -1191,6 +1213,21 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
     });
 
+    const unsubTestimonials = listenToRealtimeTestimonials((remoteTestimonials) => {
+      if (Array.isArray(remoteTestimonials) && remoteTestimonials.length > 0) {
+        setTestimonials(prev => {
+          const map = new Map<string, any>();
+          (prev || []).forEach(t => {
+            if (t && t.id) map.set(t.id, t);
+          });
+          remoteTestimonials.forEach((rt: any) => {
+            if (rt && rt.id) map.set(rt.id, rt);
+          });
+          return Array.from(map.values());
+        });
+      }
+    });
+
     return () => {
       unsubLeads();
       unsubCust();
@@ -1198,6 +1235,7 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       unsubConsent();
       unsubDietPlans();
       unsubDailyTracking();
+      unsubTestimonials();
     };
   }, []);
 
@@ -2271,8 +2309,62 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Testimonials
   const updateTestimonialStatus = (id: string, status: 'APPROVED' | 'REJECTED') => {
-    setTestimonials(prev => prev.map(t => t.id === id ? { ...t, status } : t));
+    setTestimonials(prev => {
+      const updated = prev.map(t => t.id === id ? { ...t, status } : t);
+      const target = updated.find(t => t.id === id);
+      if (target) saveTestimonialToRealtimeDb(target);
+      return updated;
+    });
     logAuditAction('MODERATED_TESTIMONIAL', id, undefined, status);
+  };
+
+  const updateTestimonial = (id: string, updates: Partial<{
+    name: string;
+    photo: string;
+    quote: string;
+    goal: string;
+    challengeName: string;
+    rating: number;
+    status: 'PENDING' | 'APPROVED' | 'REJECTED';
+  }>) => {
+    setTestimonials(prev => {
+      const updated = prev.map(t => t.id === id ? { ...t, ...updates } : t);
+      const target = updated.find(t => t.id === id);
+      if (target) saveTestimonialToRealtimeDb(target);
+      return updated;
+    });
+    logAuditAction('UPDATED_TESTIMONIAL', id, undefined, updates.name || 'Edited');
+  };
+
+  const addTestimonial = (testimonial: {
+    name: string;
+    photo: string;
+    quote: string;
+    goal: string;
+    challengeName: string;
+    rating: number;
+    status?: 'PENDING' | 'APPROVED' | 'REJECTED';
+  }) => {
+    const newItem = {
+      id: `test-${Date.now()}`,
+      name: testimonial.name,
+      photo: testimonial.photo || '/logo.jpg',
+      quote: testimonial.quote,
+      goal: testimonial.goal,
+      challengeName: testimonial.challengeName || '1-on-1 Coaching',
+      rating: testimonial.rating || 5,
+      status: testimonial.status || ('APPROVED' as const),
+      submittedDate: new Date().toISOString().split('T')[0]
+    };
+    setTestimonials(prev => [newItem, ...prev]);
+    saveTestimonialToRealtimeDb(newItem);
+    logAuditAction('ADDED_TESTIMONIAL', newItem.id, undefined, newItem.name);
+  };
+
+  const deleteTestimonial = (id: string) => {
+    setTestimonials(prev => prev.filter(t => t.id !== id));
+    deleteTestimonialFromRealtimeDb(id);
+    logAuditAction('DELETED_TESTIMONIAL', id);
   };
 
   return (
@@ -2348,6 +2440,9 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       clearAllNotifications,
       testimonials,
       updateTestimonialStatus,
+      updateTestimonial,
+      addTestimonial,
+      deleteTestimonial,
       consentForms,
       submitConsentForm,
       updateConsentFormStatus,
