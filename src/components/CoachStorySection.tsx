@@ -41,7 +41,7 @@ export const CoachStorySection: React.FC = () => {
           
           {/* Coach Photo Card */}
           <div className="lg:col-span-5 relative flex flex-col justify-between border border-white/15 bg-[#101014] overflow-hidden min-h-[440px] sm:min-h-[500px]">
-            <CoachNeetuPhoto className="w-full h-full min-h-[440px] sm:min-h-[500px]" showBadge={true} allowEdit={true} />
+            <CoachNeetuPhoto className="w-full h-full min-h-[440px] sm:min-h-[500px]" showBadge={true} allowEdit={false} />
           </div>
 
           {/* Coach Story Details */}

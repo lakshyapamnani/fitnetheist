@@ -329,11 +329,6 @@ export const RateCardsSection: React.FC = () => {
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-center">
-              <div className="p-3 bg-zinc-950 border border-white/10 rounded">
-                <span className="text-[10px] text-zinc-500 uppercase block font-bold">21 DAYS DISCIPLINE</span>
-                <span className="text-xs text-[#FFC515] font-extrabold block mt-1">NO PAUSE</span>
-                <span className="text-[10px] text-zinc-400 block">Continuous 21-Day Streak</span>
-              </div>
               <div className="p-3 bg-zinc-950 border border-[#FFC515]/30 rounded">
                 <span className="text-[10px] text-zinc-500 uppercase block font-bold">3 MONTHS PLAN</span>
                 <span className="text-sm text-[#FFC515] font-extrabold block mt-1">UP TO 1 WEEK</span>
@@ -342,6 +337,11 @@ export const RateCardsSection: React.FC = () => {
               <div className="p-3 bg-zinc-950 border border-[#FFC515]/30 rounded">
                 <span className="text-[10px] text-zinc-500 uppercase block font-bold">6 MONTHS PLAN</span>
                 <span className="text-sm text-[#FFC515] font-extrabold block mt-1">20 DAYS</span>
+                <span className="text-[10px] text-zinc-400 block">Complimentary</span>
+              </div>
+              <div className="p-3 bg-zinc-950 border border-[#FFC515]/30 rounded">
+                <span className="text-[10px] text-zinc-500 uppercase block font-bold">9 MONTHS PLAN</span>
+                <span className="text-sm text-[#FFC515] font-extrabold block mt-1">25 DAYS</span>
                 <span className="text-[10px] text-zinc-400 block">Complimentary</span>
               </div>
             </div>

@@ -47,7 +47,7 @@ export const CoachSection: React.FC = () => {
           
           {/* Coach Photo */}
           <div className="lg:col-span-5 h-[460px] lg:h-auto bg-[#14141a] border-b lg:border-b-0 lg:border-r border-white/10 relative overflow-hidden">
-            <CoachNeetuPhoto className="w-full h-full min-h-[460px]" showBadge={true} allowEdit={true} />
+            <CoachNeetuPhoto className="w-full h-full min-h-[460px]" showBadge={true} allowEdit={false} />
           </div>
 
           {/* Coach Details & Philosophy */}

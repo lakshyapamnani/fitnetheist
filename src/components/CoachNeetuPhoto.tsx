@@ -3,7 +3,7 @@ import { Camera, Upload, Check, Sparkles, RefreshCw, Eye, Sliders } from 'lucide
 
 const STORAGE_KEY = 'fitnetheist_coach_neetu_photo';
 const FILTER_KEY = 'fitnetheist_coach_photo_filter_mode';
-const DEFAULT_PHOTO = 'https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=1200&q=85';
+const DEFAULT_PHOTO = '/coach.jpg';
 
 export const useCoachNeetuPhoto = () => {
   const [photoUrl, setPhotoUrl] = useState<string>(() => {
@@ -80,7 +80,7 @@ interface CoachNeetuPhotoProps {
 export const CoachNeetuPhoto: React.FC<CoachNeetuPhotoProps> = ({
   className = '',
   showBadge = true,
-  allowEdit = true
+  allowEdit = false
 }) => {
   const { photoUrl, filterMode, updatePhoto, updateFilter } = useCoachNeetuPhoto();
   const [showUploadModal, setShowUploadModal] = useState(false);
