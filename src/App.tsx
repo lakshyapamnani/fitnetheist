@@ -4,7 +4,6 @@ import { AdminProvider, useAdmin } from './context/AdminContext';
 import { Navbar } from './components/Navbar';
 import { HomePage } from './components/HomePage';
 import { FitnessToolsPage } from './components/FitnessToolsPage';
-import { ChallengesSection } from './components/ChallengesSection';
 import { TransformationsSection } from './components/TransformationsSection';
 import { CoachSection } from './components/CoachSection';
 import { CommunitySection } from './components/CommunitySection';
@@ -65,7 +64,6 @@ const AppContent: React.FC = () => {
         )}
 
         {/* Secondary Views */}
-        {activeTab === 'challenges' && <ChallengesSection />}
         {activeTab === 'community' && <CommunitySection />}
         {activeTab === 'coach' && <CoachSection />}
         {activeTab === 'pricing' && <PricingSection />}

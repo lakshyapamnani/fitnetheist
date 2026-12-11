@@ -594,7 +594,7 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const normalizedUser = (username || '').trim().toLowerCase();
     const normalizedPass = (password || '').trim();
 
-    if (normalizedUser === 'admin' && normalizedPass === 'admin123') {
+    if (normalizedUser === 'coachneetu@fitnetheist.com' && normalizedPass === 'coachneetu') {
       setIsAdminAuthenticated(true);
       try {
         sessionStorage.setItem('fitnetheist_admin_auth', 'true');
