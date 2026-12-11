@@ -98,11 +98,6 @@ export const Footer: React.FC = () => {
                     Workout Coach
                   </button>
                 </li>
-                <li>
-                  <button onClick={() => { setActiveTab('challenges'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-[#FFC515] transition-colors">
-                    Challenges
-                  </button>
-                </li>
               </ul>
             </div>
 
@@ -137,11 +132,6 @@ export const Footer: React.FC = () => {
                     className="text-[#FFC515] hover:underline font-bold transition-colors text-left"
                   >
                     Coaching Consent & Policies →
-                  </button>
-                </li>
-                <li>
-                  <button onClick={() => setActiveTab('admin')} className="text-white/70 hover:text-[#FFC515] transition-colors">
-                    Admin Portal
                   </button>
                 </li>
               </ul>
