@@ -296,7 +296,7 @@ export const RateCardsSection: React.FC = () => {
                           : 'bg-[#14141a] hover:bg-white hover:text-black border border-white/20 text-white'
                       }`}
                     >
-                      <span>ENROLL IN {plan.durationMonths} MONTHS ({plan.priceFormatted})</span>
+                      <span>{plan.ctaText ? plan.ctaText : `ENROLL IN ${plan.durationMonths} MONTHS (${plan.priceFormatted})`}</span>
                       <ArrowRight size={14} />
                     </button>
                   )}

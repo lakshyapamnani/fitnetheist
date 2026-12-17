@@ -184,7 +184,7 @@ export const PricingSection: React.FC = () => {
                         : 'bg-[#14141a] hover:bg-white hover:text-black border border-white/20 text-white'
                     }`}
                   >
-                    <span>{isChallenge ? 'VIEW CHALLENGE & ENROLL' : `ENROLL IN ${plan.name}`}</span>
+                    <span>{plan.ctaText ? plan.ctaText : isChallenge ? 'VIEW CHALLENGE & ENROLL' : `ENROLL IN ${plan.name}`}</span>
                     <ArrowRight size={14} />
                   </button>
                   <span className="block text-center text-[10px] text-zinc-500 uppercase">
