@@ -164,7 +164,7 @@ export const Footer: React.FC = () => {
               className="w-6 h-6 rounded-full object-cover border border-[#FFC515]/30"
             />
             <p className="text-[10px] text-white/35 tracking-wide">
-              fitnethiest by sawariya seth
+              in partnership with sawariya sheth
             </p>
           </div>
         </div>

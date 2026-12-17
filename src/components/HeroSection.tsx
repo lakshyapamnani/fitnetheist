@@ -31,10 +31,21 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* Top Brand Label */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full">
+      <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#101014]/90 border border-white/15 text-[#FFC515] text-[10px] sm:text-[11px] font-mono-num font-bold tracking-[0.2em] uppercase">
           <span className="w-1.5 h-1.5 bg-[#FFC515]"></span>
           <span>FITNESS FOR WOMEN & MEN</span>
+        </div>
+
+        <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[#101014]/80 border border-white/10 opacity-80 hover:opacity-100 transition-opacity">
+          <img
+            src="/sawariya-seth.jpg"
+            alt="Sawariya Seth"
+            className="w-5 h-5 rounded-full object-cover border border-[#FFC515]/40"
+          />
+          <span className="text-[10px] font-mono-num text-white/60 tracking-wide">
+            in partnership with sawariya sheth
+          </span>
         </div>
       </div>
 
