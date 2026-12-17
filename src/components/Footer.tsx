@@ -155,8 +155,18 @@ export const Footer: React.FC = () => {
           </button>
         </div>
 
-        <div className="pt-4 text-center md:text-left text-[10px] font-mono-num text-white/30">
-          © {new Date().getFullYear()} FITNETHEIST – BE THE ONE By Coach Neetu. ALL RIGHTS RESERVED.
+        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] font-mono-num text-white/30">
+          <span>© {new Date().getFullYear()} FITNETHEIST – BE THE ONE By Coach Neetu. ALL RIGHTS RESERVED.</span>
+          <div className="flex items-center gap-2 opacity-60 hover:opacity-100 transition-opacity">
+            <img
+              src="/sawariya-seth.jpg"
+              alt="Sawariya Seth"
+              className="w-6 h-6 rounded-full object-cover border border-[#FFC515]/30"
+            />
+            <p className="text-[10px] text-white/35 tracking-wide">
+              fitnethiest by sawariya seth
+            </p>
+          </div>
         </div>
 
       </div>
